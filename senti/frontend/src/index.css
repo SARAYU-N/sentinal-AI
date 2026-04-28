@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #060b16;
+    color: #e8eaf6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0d1525; }
+  ::-webkit-scrollbar-thumb { background: #1e3154; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #007aff; }
+}
+
+@layer components {
+  .glass {
+    background: rgba(13, 21, 37, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .glass-hover {
+    @apply glass transition-all duration-200;
+  }
+  .glass-hover:hover {
+    background: rgba(30, 49, 84, 0.5);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+  .btn-primary {
+    @apply bg-blue-500 hover:bg-blue-600 text-white font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+  .btn-ghost {
+    @apply bg-transparent hover:bg-white/5 text-slate-300 hover:text-white font-medium px-4 py-2 rounded-xl transition-all duration-200 flex items-center gap-2 text-sm border border-white/10 hover:border-white/20;
+  }
+  .card {
+    @apply glass rounded-2xl p-5;
+  }
+  .metric-card {
+    @apply card hover:border-white/10 transition-all duration-300 cursor-default;
+  }
+  .input-field {
+    @apply w-full bg-crisis-800 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/30 transition-all duration-200 text-sm;
+  }
+  .badge-critical { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/20 text-red-400 border border-red-500/30; }
+  .badge-high { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-400 border border-amber-500/30; }
+  .badge-medium { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-400 border border-blue-500/30; }
+  .badge-low { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-500/20 text-slate-400 border border-slate-500/30; }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-all duration-200 text-sm font-medium w-full;
+  }
+  .sidebar-link.active {
+    @apply bg-blue-500/10 text-blue-400 border border-blue-500/20;
+  }
+  .page-container {
+    @apply min-h-screen bg-crisis-900 flex;
+  }
+  .main-content {
+    @apply flex-1 overflow-auto;
+  }
+}
+
+/* Emergency pulse animation */
+.emergency-pulse {
+  animation: emergencyPulse 1.5s ease-in-out infinite;
+}
+@keyframes emergencyPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 45, 85, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 45, 85, 0); }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #007aff, #5ac8fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-red {
+  background: linear-gradient(135deg, #ff2d55, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Incident type colors */
+.incident-fire { color: #ff6b6b; }
+.incident-medical { color: #30d158; }
+.incident-violence { color: #ff9f0a; }
+.incident-flood { color: #5ac8fa; }
+.incident-gas_leak { color: #ffd60a; }
+.incident-stampede { color: #ff6b6b; }
+.incident-structural { color: #da8fff; }
+
+/* SOS Button */
+.sos-btn {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff2d55, #b00025);
+  border: 4px solid rgba(255, 45, 85, 0.4);
+  box-shadow: 0 0 30px rgba(255, 45, 85, 0.5), 0 0 60px rgba(255, 45, 85, 0.2);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+.sos-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 45, 85, 0.7), 0 0 80px rgba(255, 45, 85, 0.3);
+}
+.sos-btn:active {
+  transform: scale(0.97);
+}
+
+/* Map placeholder */
+.map-container {
+  background: linear-gradient(135deg, #0d1525 0%, #0f1c2d 50%, #060b16 100%);
+  position: relative;
+  overflow: hidden;
+}
+.map-grid {
+  background-image:
+    linear-gradient(rgba(0,122,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,122,255,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Neon border effect */
+.neon-border-red {
+  box-shadow: 0 0 5px rgba(255,45,85,0.3), inset 0 0 5px rgba(255,45,85,0.1);
+  border-color: rgba(255,45,85,0.5) !important;
+}
+.neon-border-blue {
+  box-shadow: 0 0 5px rgba(0,122,255,0.3), inset 0 0 5px rgba(0,122,255,0.1);
+  border-color: rgba(0,122,255,0.5) !important;
+}
+
+/* Status indicator dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.online { background: #30d158; box-shadow: 0 0 6px #30d158; }
+.status-dot.warning { background: #ff9f0a; box-shadow: 0 0 6px #ff9f0a; }
+.status-dot.critical { background: #ff2d55; box-shadow: 0 0 6px #ff2d55; animation: emergencyPulse 1s infinite; }
+.status-dot.offline { background: #636366; }
+
+/* Timeline */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -25px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #007aff;
+  border: 2px solid #060b16;
+}
+.timeline-line { border-left: 2px solid rgba(0,122,255,0.2); padding-left: 24px; position: relative; }
+
+/* Number counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.count-animate { animation: countUp 0.5s ease-out; }
